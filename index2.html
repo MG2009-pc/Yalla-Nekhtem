@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title> Yalla Nekhtem </title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: "Tahoma", sans-serif;
+    background:#0e1117;
+    color:white;
+    text-align:center;
+}
+
+/* الهيدر */
+header{
+    padding:20px;
+    font-size:28px;
+    background:#111827;
+    box-shadow:0 0 10px black;
+}
+
+/* صندوق الآية */
+.ayah-box{
+    margin:40px auto;
+    max-width:700px;
+    background:#111827;
+    padding:30px;
+    border-radius:20px;
+    line-height:2.2;
+    font-size:26px;
+    transition:.3s;
+}
+
+/* عند القراءة */
+.highlight{
+    background:#14532d;
+    box-shadow:0 0 20px #22c55e;
+}
+
+/* زرار */
+button{
+    margin:10px;
+    padding:12px 25px;
+    border:none;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+    background:#22c55e;
+    color:white;
+}
+
+button:hover{
+    background:#16a34a;
+}
+
+audio{
+    width:90%;
+    margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+📖 القرآن الكريم
+</header>
+
+<div id="ayah" class="ayah-box">
+جاري تحميل الآية...
+</div>
+
+<button onclick="getRandomAyah()">آية عشوائية</button>
+
+<audio id="audio" controls></audio>
+<br>
+ <a href="index.html" ><button style="margin-top:20px; background-color: green; text-decoration:none;">العوده  </button></a>
+
+<script>
+
+async function getRandomAyah(){
+
+    let random = Math.floor(Math.random()*6236)+1;
+
+    // نص الآية
+    let res = await fetch(`https://api.alquran.cloud/v1/ayah/${random}/ar.alafasy`);
+    let data = await res.json();
+
+    let ayah = data.data.text;
+    let surah = data.data.surah.name;
+    let number = data.data.numberInSurah;
+    let audio = data.data.audio;
+
+    let ayahBox = document.getElementById("ayah");
+
+    ayahBox.classList.remove("highlight");
+
+    ayahBox.innerHTML =
+    `${ayah}
+    <br><br>
+    🌙 ${surah} - آية ${number}`;
+
+    let player = document.getElementById("audio");
+    player.src = audio;
+
+    // لما التلاوة تبدأ اعمل هايلايت
+    player.onplay = () =>{
+        ayahBox.classList.add("highlight");
+    }
+
+    player.onpause = () =>{
+        ayahBox.classList.remove("highlight");
+    }
+}
+
+// أول ما الموقع يفتح
+getRandomAyah();
+
+</script>
+
+</body>
+</html>
