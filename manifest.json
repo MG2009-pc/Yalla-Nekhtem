@@ -1,0 +1,15 @@
+{
+  "name": "Yalla Nekhtem App",
+  "short_name": "Yalla Nekhtem",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f0f0f",
+  "theme_color": "#00f5d4",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
